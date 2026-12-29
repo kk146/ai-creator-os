@@ -6,76 +6,31 @@
   <title>AI Creator OS — Modern Creator Workspace</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --side: #11141c;
-      --card: #151923;
-      --soft: #1c212e;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --border: #262d3d;
-      --accent: #818cf8;
-      --accent-2: #34d399;
-      --accent-text: #0b0d12;
-      --ok-bg: rgba(16, 185, 129, 0.16);
-      --ok: #34d399;
-      --warn-bg: rgba(245, 158, 11, 0.16);
-      --warn: #fbbf24;
-    }
-    body[data-theme="daylight"] {
-      --bg: #f4f6fa;
-      --side: #ffffff;
-      --card: #ffffff;
-      --soft: #eef2f7;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #dbe3ee;
-      --accent: #2563eb;
-      --accent-2: #059669;
+      --bg: #08090f;
+      --side: rgba(14, 17, 28, 0.92);
+      --card: rgba(19, 23, 38, 0.88);
+      --soft: rgba(29, 35, 56, 0.85);
+      --text: #f5f7ff;
+      --muted: #9aa6c9;
+      --border: rgba(139, 92, 246, 0.34);
+      --accent: #8b5cf6;
+      --accent-2: #2dd4bf;
       --accent-text: #ffffff;
-      --ok-bg: #dcfce7;
-      --ok: #166534;
-      --warn-bg: #fef3c7;
-      --warn: #92400e;
-    }
-    body[data-theme="emerald"] {
-      --bg: #071310;
-      --side: #0b1c17;
-      --card: #0f241e;
-      --soft: #142f28;
-      --text: #ecfdf5;
-      --muted: #86efac;
-      --border: #1e463a;
-      --accent: #34d399;
-      --accent-2: #fbbf24;
-      --accent-text: #052e16;
-      --ok-bg: rgba(52, 211, 153, 0.18);
-      --ok: #6ee7b7;
-      --warn-bg: rgba(251, 191, 36, 0.18);
-      --warn: #fcd34d;
-    }
-    body[data-theme="sunset"] {
-      --bg: #140f15;
-      --side: #1c151e;
-      --card: #221925;
-      --soft: #2c2030;
-      --text: #fdf2f8;
-      --muted: #f5b6cf;
-      --border: #3d2c42;
-      --accent: #fb923c;
-      --accent-2: #f472b6;
-      --accent-text: #1c0f08;
-      --ok-bg: rgba(52, 211, 153, 0.16);
-      --ok: #6ee7b7;
-      --warn-bg: rgba(251, 146, 60, 0.2);
-      --warn: #fdba74;
+      --ok-bg: rgba(45, 212, 191, 0.16);
+      --ok: #2dd4bf;
+      --warn-bg: rgba(251, 191, 36, 0.16);
+      --warn: #fbbf24;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.5;
+      background:
+        radial-gradient(ellipse 60% 45% at 12% 8%, rgba(139, 92, 246, 0.22), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 92% 18%, rgba(45, 212, 191, 0.16), transparent 65%),
+        var(--bg);
+      color: var(--text); line-height: 1.5;
       min-height: 100vh; display: grid; grid-template-columns: 248px 1fr;
-      transition: background 0.2s ease, color 0.2s ease;
     }
     aside {
       background: var(--side); border-right: 1px solid var(--border);
@@ -172,11 +127,11 @@
     }
   </style>
 </head>
-<body data-theme="obsidian">
+<body data-theme="studio">
   <aside>
     <div>
       <h2 class="brand"><span class="dot"></span> AI Creator OS</h2>
-      <p class="brand-sub">CASE #002 · Modern SaaS Demo</p>
+      <p class="brand-sub">CASE #002 · Creator Studio</p>
     </div>
     <button type="button" class="cmd-trigger" id="open-cmd"><span>Search / Jump…</span><span>Ctrl+K</span></button>
     <nav style="display:grid; gap:0.28rem;">
@@ -187,14 +142,9 @@
       <button type="button" class="nav-btn" data-tab="sponsors">Sponsor CRM <span class="nav-count" id="cnt-sponsors">0</span></button>
       <button type="button" class="nav-btn" data-tab="mediakit">Media Kit <span class="nav-count">PDF</span></button>
     </nav>
-    <div style="display:grid; gap:0.35rem; margin-top:0.4rem;">
-      <span style="font:700 0.65rem ui-monospace, monospace; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Theme</span>
-      <div class="row">
-        <button type="button" class="btn sec small active" data-theme-btn="obsidian">Obsidian</button>
-        <button type="button" class="btn sec small" data-theme-btn="daylight">Daylight</button>
-        <button type="button" class="btn sec small" data-theme-btn="emerald">Emerald</button>
-        <button type="button" class="btn sec small" data-theme-btn="sunset">Sunset</button>
-      </div>
+    <div style="font-size:0.74rem; color:var(--muted); border:1px solid var(--border); border-radius:0.65rem; padding:0.55rem 0.65rem; background:var(--soft);">
+      <strong style="color:var(--accent-2); display:block;">Java Backend Ready</strong>
+      Spring Boot 3 REST API in <code>backend-java/</code>
     </div>
     <div class="side-links">
       <a href="https://github.com/kk146/ai-creator-os" target="_blank" rel="noreferrer noopener">GitHub Repo</a>
@@ -243,7 +193,8 @@
           <tbody>
             <tr><td><strong>Domain Engine</strong></td><td><code>src/store.js</code> (unit-tested, zero deps)</td><td><span class="tag badge-ok">Live</span></td></tr>
             <tr><td><strong>Persistence</strong></td><td>Browser <code>localStorage</code> + JSON/CSV Export</td><td><span class="tag badge-ok">Live (Demo)</span></td></tr>
-            <tr><td><strong>Backend / Auth</strong></td><td>Supabase Auth + Postgres + Webhook Sync</td><td><span class="tag badge-warn">Planned</span></td></tr>
+            <tr><td><strong>Java Spring Boot API</strong></td><td><code>backend-java/</code> (REST Controllers + Service Layer)</td><td><span class="tag badge-ok">Code Included</span></td></tr>
+            <tr><td><strong>Production DB / Auth</strong></td><td>PostgreSQL + Spring Security (Planned)</td><td><span class="tag badge-warn">Planned</span></td></tr>
           </tbody>
         </table>
       </section>
@@ -461,11 +412,8 @@
       loadWorkspace(DEFAULT_STATE);
     }
 
-    function applyTheme(t) {
-      prefs.theme = t;
-      document.body.dataset.theme = t;
-      document.querySelectorAll('[data-theme-btn]').forEach((b) => b.classList.toggle('active', b.dataset.themeBtn === t));
-      savePrefs();
+    function applyTheme() {
+      document.body.dataset.theme = 'studio';
       renderChart();
     }
 
@@ -671,7 +619,6 @@
       document.getElementById('page-title').textContent = titles[t];
     }
     document.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => switchTab(b.dataset.tab); });
-    document.querySelectorAll('[data-theme-btn]').forEach((b) => { b.onclick = () => applyTheme(b.dataset.themeBtn); });
 
     document.getElementById('currency-select').value = prefs.currency;
     document.getElementById('currency-select').onchange = (e) => { prefs.currency = e.target.value; savePrefs(); renderAll(); };
@@ -755,7 +702,6 @@
       const q = cmdInput.value.trim().toLowerCase();
       const items = [
         ...Object.entries(titles).map(([id, label]) => ({ label: `Open ${label}`, type: 'Tab', act: () => switchTab(id) })),
-        ...['obsidian', 'daylight', 'emerald', 'sunset'].map((th) => ({ label: `Switch theme: ${th}`, type: 'Theme', act: () => applyTheme(th) })),
         ...os.listTools().map((t) => ({ label: t.name, type: 'AI Tool', act: () => switchTab('tools') })),
         ...rawSp.map((s) => ({ label: `${s.brand} (${s.stage})`, type: 'Sponsor', act: () => switchTab('sponsors') })),
         ...rawCnt.map((c) => ({ label: `${c.title} (${c.channel})`, type: 'Post', act: () => switchTab('content') })),
