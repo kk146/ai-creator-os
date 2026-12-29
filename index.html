@@ -420,14 +420,12 @@
       </nav>
     </div>
 
-    <div class="api-box">
-      <strong>Java 17 · Spring Boot 3</strong>
-      REST API compiled cleanly in <code>backend-java/</code>
-    </div>
-    <div class="side-links">
-      <a href="https://github.com/kk146/ai-creator-os" target="_blank" rel="noreferrer noopener">GitHub Repository</a>
-      <a href="https://the-developer-hotline.vercel.app/projects/ai-creator-os" target="_blank" rel="noreferrer noopener">3D Case Study</a>
-      <a href="https://the-developer-hotline.vercel.app" target="_blank" rel="noreferrer noopener">Portfolio Home</a>
+    <div style="margin-top:auto; display:flex; align-items:center; gap:0.65rem; border-top:1px solid var(--border); padding-top:0.85rem;">
+      <div style="width:32px; height:32px; border-radius:999px; background:var(--soft); border:1px solid #bfdbfe; color:var(--blue-dark); display:grid; place-items:center; font-size:0.74rem; font-weight:700;">KM</div>
+      <div style="line-height:1.25;">
+        <strong style="font-size:0.82rem; display:block;">Kokila Mishra</strong>
+        <span style="font-size:0.7rem; color:var(--subtle);">Creator Workspace</span>
+      </div>
     </div>
   </aside>
 
@@ -438,7 +436,6 @@
         <h1 id="page-title">Executive Overview</h1>
       </div>
       <div class="row">
-        <span class="pill">Interactive Workspace · Sample Data</span>
         <select id="currency-select" aria-label="Display currency">
           <option value="USD">USD ($)</option>
           <option value="INR">INR (₹)</option>
@@ -470,18 +467,28 @@
           <div style="overflow-x:auto" id="earnings-chart"></div>
         </section>
 
-        <section class="card">
-          <h2>System Architecture &amp; Module Status</h2>
-          <table>
-            <thead><tr><th>Component</th><th>Technology</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Web Workspace UI</strong></td><td>Modular ES JS + <code>src/store.js</code> (unit-tested)</td><td><span class="tag badge-ok">Live</span></td></tr>
-              <tr><td><strong>Persistence (Demo)</strong></td><td>Browser <code>localStorage</code> + CSV / JSON Export</td><td><span class="tag badge-ok">Live</span></td></tr>
-              <tr><td><strong>Java REST Backend</strong></td><td>Java 17 · Spring Boot 3 (<code>backend-java/</code>)</td><td><span class="tag badge-ok">Compiled</span></td></tr>
-              <tr><td><strong>Production DB / Auth</strong></td><td>PostgreSQL + Spring Security (JWT)</td><td><span class="tag badge-warn">Planned</span></td></tr>
-            </tbody>
-          </table>
-        </section>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.05rem;">
+          <section class="card">
+            <div class="row" style="justify-content:space-between; margin-bottom:0.5rem;">
+              <h2 style="margin:0;">Upcoming Content</h2>
+              <button type="button" class="btn sec small" data-jump="content">View All</button>
+            </div>
+            <table>
+              <thead><tr><th>Title</th><th>Channel</th><th>Date</th></tr></thead>
+              <tbody id="ov-content"></tbody>
+            </table>
+          </section>
+          <section class="card">
+            <div class="row" style="justify-content:space-between; margin-bottom:0.5rem;">
+              <h2 style="margin:0;">Active Brand Deals</h2>
+              <button type="button" class="btn sec small" data-jump="sponsors">Open Board</button>
+            </div>
+            <table>
+              <thead><tr><th>Brand</th><th>Stage</th><th>Rate</th></tr></thead>
+              <tbody id="ov-sponsors"></tbody>
+            </table>
+          </section>
+        </div>
       </div>
 
       <!-- AI TOOLS -->
@@ -617,7 +624,7 @@
         </section>
       </div>
 
-      <footer>Built by <strong>Kokila Mishra</strong> · Powered by <code>src/store.js</code> &amp; Java 17 Spring Boot 3 API (<code>backend-java/</code>) · All numbers are editable sample demo data stored locally.</footer>
+      <footer>© 2026 <strong>AI Creator OS</strong></footer>
     </main>
   </div>
 
@@ -928,7 +935,13 @@
       });
     }
 
-    function renderAll() { renderKPIs(); renderChart(); renderTools(); renderEarnings(); renderContent(); renderSponsors(); }
+    function renderOverviewWidgets() {
+      const ovC = document.getElementById('ov-content');
+      if (ovC) ovC.innerHTML = rawCnt.slice(0, 4).map((c) => `<tr><td><strong>${c.title}</strong></td><td><span class="tag">${c.channel}</span></td><td>${c.scheduledDate}</td></tr>`).join('') || '<tr><td colspan="3" style="color:var(--subtle);">No upcoming posts.</td></tr>';
+      const ovS = document.getElementById('ov-sponsors');
+      if (ovS) ovS.innerHTML = rawSp.slice(0, 4).map((s) => `<tr><td><strong>${s.brand}</strong></td><td><span class="tag">${s.stage}</span></td><td><strong>${fmt(s.rate)}</strong></td></tr>`).join('') || '<tr><td colspan="3" style="color:var(--subtle);">No active deals.</td></tr>';
+    }
+    function renderAll() { renderKPIs(); renderChart(); renderOverviewWidgets(); renderTools(); renderEarnings(); renderContent(); renderSponsors(); }
 
     const titles = {
       overview: ['Overview', 'Executive Overview'],
@@ -945,6 +958,7 @@
       document.getElementById('page-title').textContent = titles[t][1];
     }
     document.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => switchTab(b.dataset.tab); });
+    document.querySelectorAll('[data-jump]').forEach((b) => { b.onclick = () => switchTab(b.dataset.jump); });
 
     document.getElementById('currency-select').value = prefs.currency;
     document.getElementById('currency-select').onchange = (e) => { prefs.currency = e.target.value; savePrefs(); renderAll(); toast(`Switched to ${prefs.currency}`); };
