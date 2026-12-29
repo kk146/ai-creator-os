@@ -3,104 +3,199 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Creator OS — Kokila Mishra</title>
+  <title>AI Creator OS — Modern Creator Workspace</title>
   <style>
     :root {
-      --ivory: #f7f0e8;
-      --cream: #fffdf9;
-      --blush: #e8c8cc;
-      --rose: #c58f9b;
-      --burgundy: #551f36;
-      --gold: #d6b77a;
-      --brown: #30211e;
-      --muted: #6c534c;
-      --ok: #1e4d34;
-      --ok-bg: #e8f5ee;
-      --warn: #854d0e;
-      --warn-bg: #fef9c3;
+      --bg: #0b0d12;
+      --side: #11141c;
+      --card: #151923;
+      --soft: #1c212e;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #262d3d;
+      --accent: #818cf8;
+      --accent-2: #34d399;
+      --accent-text: #0b0d12;
+      --ok-bg: rgba(16, 185, 129, 0.16);
+      --ok: #34d399;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn: #fbbf24;
     }
+    body[data-theme="daylight"] {
+      --bg: #f4f6fa;
+      --side: #ffffff;
+      --card: #ffffff;
+      --soft: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ee;
+      --accent: #2563eb;
+      --accent-2: #059669;
+      --accent-text: #ffffff;
+      --ok-bg: #dcfce7;
+      --ok: #166534;
+      --warn-bg: #fef3c7;
+      --warn: #92400e;
+    }
+    body[data-theme="emerald"] {
+      --bg: #071310;
+      --side: #0b1c17;
+      --card: #0f241e;
+      --soft: #142f28;
+      --text: #ecfdf5;
+      --muted: #86efac;
+      --border: #1e463a;
+      --accent: #34d399;
+      --accent-2: #fbbf24;
+      --accent-text: #052e16;
+      --ok-bg: rgba(52, 211, 153, 0.18);
+      --ok: #6ee7b7;
+      --warn-bg: rgba(251, 191, 36, 0.18);
+      --warn: #fcd34d;
+    }
+    body[data-theme="sunset"] {
+      --bg: #140f15;
+      --side: #1c151e;
+      --card: #221925;
+      --soft: #2c2030;
+      --text: #fdf2f8;
+      --muted: #f5b6cf;
+      --border: #3d2c42;
+      --accent: #fb923c;
+      --accent-2: #f472b6;
+      --accent-text: #1c0f08;
+      --ok-bg: rgba(52, 211, 153, 0.16);
+      --ok: #6ee7b7;
+      --warn-bg: rgba(251, 146, 60, 0.2);
+      --warn: #fdba74;
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
     body {
-      margin: 0; font-family: system-ui, -apple-system, sans-serif;
-      background: var(--ivory); color: var(--brown); line-height: 1.5;
-      min-height: 100vh; display: grid; grid-template-columns: 245px 1fr;
+      margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+      min-height: 100vh; display: grid; grid-template-columns: 248px 1fr;
+      transition: background 0.2s ease, color 0.2s ease;
     }
     aside {
-      background: linear-gradient(180deg, #30211e, #481a2d);
-      color: var(--ivory); padding: 1.25rem 0.95rem;
-      border-right: 2px solid var(--gold); position: sticky; top: 0; height: 100vh;
-      display: flex; flex-direction: column; gap: 0.9rem;
+      background: var(--side); border-right: 1px solid var(--border);
+      padding: 1.15rem 0.9rem; position: sticky; top: 0; height: 100vh;
+      display: flex; flex-direction: column; gap: 0.75rem;
     }
-    .brand { font-family: Georgia, serif; font-style: italic; font-size: 1.45rem; color: var(--gold); margin: 0; }
-    .brand-sub { font-size: 0.75rem; color: var(--blush); margin: 0.1rem 0 0; }
+    .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); margin: 0; display: flex; align-items: center; gap: 0.45rem; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); display: inline-block; }
+    .brand-sub { font-size: 0.74rem; color: var(--muted); margin: 0.1rem 0 0; }
     .nav-btn {
-      width: 100%; text-align: left; background: transparent; color: var(--ivory);
-      border: 1px solid transparent; border-radius: 0.7rem; padding: 0.55rem 0.8rem;
-      font: inherit; font-size: 0.88rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      width: 100%; text-align: left; background: transparent; color: var(--text);
+      border: 1px solid transparent; border-radius: 0.65rem; padding: 0.52rem 0.75rem;
+      font: inherit; font-size: 0.86rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
     }
-    .nav-btn:hover { background: rgba(214, 183, 122, 0.14); }
-    .nav-btn.active { background: var(--burgundy); border-color: var(--gold); font-weight: 600; }
-    .nav-count { font: 600 0.7rem ui-monospace, monospace; background: rgba(255,255,255,0.14); padding: 0.12rem 0.45rem; border-radius: 999px; }
-    .side-links { margin-top: auto; display: grid; gap: 0.45rem; font-size: 0.8rem; }
-    .side-links a { color: var(--gold); text-decoration: none; border: 1px solid rgba(214,183,122,0.4); border-radius: 999px; padding: 0.35rem 0.75rem; text-align: center; }
-    .side-links a:hover { background: rgba(214,183,122,0.15); }
-    main { padding: 1.4rem 1.6rem 3rem; max-width: 1180px; width: 100%; margin: 0 auto; display: grid; gap: 1.15rem; align-content: start; }
-    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.75rem; border-bottom: 1px solid rgba(214,183,122,0.55); padding-bottom: 0.8rem; }
-    h1 { font-family: Georgia, serif; font-style: italic; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0; color: var(--burgundy); }
-    h2 { font-family: Georgia, serif; font-size: 1.18rem; margin: 0 0 0.65rem; color: var(--burgundy); }
-    .pill { display: inline-block; font: 600 0.68rem ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--burgundy); background: var(--blush); border: 1px solid var(--gold); padding: 0.2rem 0.65rem; border-radius: 999px; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.8rem; }
-    .kpi { background: var(--cream); border: 1px solid rgba(214,183,122,0.75); border-radius: 0.9rem; padding: 0.9rem 1rem; }
-    .kpi span { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
-    .kpi strong { display: block; font-size: 1.55rem; color: var(--burgundy); margin-top: 0.2rem; font-family: Georgia, serif; }
-    .card { background: var(--cream); border: 1px solid rgba(214,183,122,0.75); border-radius: 1rem; padding: 1.15rem 1.3rem; }
-    .row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .nav-btn:hover { background: var(--soft); }
+    .nav-btn.active { background: var(--soft); border-color: var(--accent); font-weight: 600; color: var(--accent); }
+    .nav-count { font: 600 0.68rem ui-monospace, monospace; background: var(--bg); border: 1px solid var(--border); padding: 0.1rem 0.45rem; border-radius: 999px; color: var(--muted); }
+    .cmd-trigger {
+      width: 100%; text-align: left; background: var(--bg); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 0.65rem; padding: 0.45rem 0.7rem;
+      font: inherit; font-size: 0.8rem; cursor: pointer; display: flex; justify-content: space-between;
+    }
+    .side-links { margin-top: auto; display: grid; gap: 0.4rem; font-size: 0.78rem; }
+    .side-links a { color: var(--muted); text-decoration: none; border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.36rem 0.7rem; text-align: center; }
+    .side-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+    main { padding: 1.35rem 1.6rem 3rem; max-width: 1220px; width: 100%; margin: 0 auto; display: grid; gap: 1.1rem; align-content: start; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.85rem; }
+    h1 { font-size: clamp(1.5rem, 2.8vw, 2.05rem); margin: 0.15rem 0 0; letter-spacing: -0.025em; }
+    h2 { font-size: 1.05rem; margin: 0 0 0.65rem; letter-spacing: -0.01em; }
+    .pill { display: inline-block; font: 600 0.66rem ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: var(--soft); border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: 999px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.75rem; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 0.85rem; padding: 0.9rem 1rem; }
+    .kpi span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+    .kpi strong { display: block; font-size: 1.5rem; margin-top: 0.18rem; letter-spacing: -0.02em; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 0.95rem; padding: 1.1rem 1.25rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
     input, select {
-      font: inherit; font-size: 0.86rem; padding: 0.48rem 0.72rem;
-      border-radius: 0.6rem; border: 1px solid var(--rose); background: #fff; color: var(--brown);
+      font: inherit; font-size: 0.84rem; padding: 0.44rem 0.68rem;
+      border-radius: 0.55rem; border: 1px solid var(--border); background: var(--bg); color: var(--text);
     }
     button.btn {
-      font: inherit; font-size: 0.84rem; font-weight: 600; border-radius: 999px;
-      padding: 0.46rem 0.98rem; cursor: pointer; border: 1px solid var(--gold);
-      background: var(--burgundy); color: var(--ivory);
+      font: inherit; font-size: 0.82rem; font-weight: 600; border-radius: 0.55rem;
+      padding: 0.44rem 0.9rem; cursor: pointer; border: 1px solid var(--accent);
+      background: var(--accent); color: var(--accent-text);
     }
-    button.btn.sec { background: var(--ivory); color: var(--brown); border-color: var(--rose); }
-    button.btn.small { padding: 0.25rem 0.65rem; font-size: 0.74rem; }
-    .tag { display: inline-block; font: 600 0.68rem ui-monospace, monospace; background: var(--ivory); border: 1px solid var(--gold); color: var(--burgundy); border-radius: 999px; padding: 0.14rem 0.5rem; margin-right: 0.25rem; }
-    .badge-ok { background: var(--ok-bg); color: var(--ok); border-color: #86efac; }
-    .badge-warn { background: var(--warn-bg); color: var(--warn); border-color: #fde047; }
-    .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.8rem; margin-top: 0.85rem; }
-    .tool-card { background: var(--ivory); border: 1px solid rgba(214,183,122,0.7); border-radius: 0.85rem; padding: 0.9rem; display: grid; gap: 0.35rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.75rem; }
-    th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid rgba(214,183,122,0.45); }
-    th { font: 700 0.7rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--burgundy); }
-    .kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.7rem; margin-top: 0.85rem; }
-    .col { background: var(--ivory); border: 1px solid rgba(214,183,122,0.75); border-radius: 0.85rem; padding: 0.65rem; min-height: 150px; display: grid; gap: 0.5rem; align-content: start; }
-    .col-head { font: 700 0.7rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.1em; color: var(--burgundy); display: flex; justify-content: space-between; border-bottom: 1px solid rgba(214,183,122,0.5); padding-bottom: 0.3rem; }
-    .deal { background: #fff; border: 1px solid var(--rose); border-radius: 0.65rem; padding: 0.55rem 0.65rem; font-size: 0.82rem; display: grid; gap: 0.3rem; }
-    .chart-box { width: 100%; overflow-x: auto; margin-top: 0.4rem; }
+    button.btn.sec { background: var(--soft); color: var(--text); border-color: var(--border); }
+    button.btn.sec.active { border-color: var(--accent); color: var(--accent); }
+    button.btn.small { padding: 0.25rem 0.6rem; font-size: 0.73rem; }
+    .tag { display: inline-block; font: 600 0.68rem ui-monospace, monospace; background: var(--soft); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 0.14rem 0.5rem; margin-right: 0.25rem; }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+
+    .goal-track { height: 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--border); overflow: hidden; margin: 0.5rem 0; }
+    .goal-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.3s ease; }
+
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 0.75rem; margin-top: 0.8rem; }
+    .tool-card { background: var(--soft); border: 1px solid var(--border); border-radius: 0.8rem; padding: 0.85rem; display: grid; gap: 0.35rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 0.65rem; }
+    th, td { text-align: left; padding: 0.52rem 0.55rem; border-bottom: 1px solid var(--border); }
+    th { font: 700 0.68rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+
+    .kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.65rem; margin-top: 0.8rem; }
+    .col { background: var(--soft); border: 1px solid var(--border); border-radius: 0.8rem; padding: 0.6rem; min-height: 170px; display: grid; gap: 0.5rem; align-content: start; }
+    .col.drag-over { border-color: var(--accent); outline: 2px dashed var(--accent); }
+    .col-head { font: 700 0.68rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+    .deal { background: var(--card); border: 1px solid var(--border); border-radius: 0.65rem; padding: 0.55rem 0.65rem; font-size: 0.82rem; display: grid; gap: 0.25rem; cursor: grab; }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.45rem; margin-top: 0.75rem; }
+    .cal-head { font: 700 0.68rem ui-monospace, monospace; color: var(--muted); text-align: center; }
+    .cal-day { min-height: 76px; background: var(--soft); border: 1px solid var(--border); border-radius: 0.55rem; padding: 0.35rem; font-size: 0.74rem; }
+    .cal-chip { background: var(--accent); color: var(--accent-text); border-radius: 0.35rem; padding: 0.14rem 0.3rem; margin-top: 0.22rem; font-size: 0.68rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
     .tab-pane { display: none; gap: 1rem; }
     .tab-pane.active { display: grid; }
-    footer { font-size: 0.78rem; color: var(--muted); text-align: center; padding-top: 0.5rem; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); display: none; align-items: center; justify-content: center; z-index: 50; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; padding: 1.2rem; width: min(560px, 100%); max-height: 85vh; overflow-y: auto; display: grid; gap: 0.7rem; }
+    .cmd-item { display: flex; justify-content: space-between; width: 100%; background: var(--soft); color: var(--text); border: 1px solid var(--border); border-radius: 0.55rem; padding: 0.48rem 0.75rem; cursor: pointer; font: inherit; font-size: 0.84rem; text-align: left; }
+    .cmd-item:hover { border-color: var(--accent); }
+    footer { font-size: 0.76rem; color: var(--muted); text-align: center; padding-top: 0.5rem; }
+
+    @media print {
+      aside, .topbar .row, .modal-bg, .no-print { display: none !important; }
+      body { display: block; background: #fff; color: #111; }
+      .card, .kpi { border: 1px solid #ccc; background: #fff; color: #111; }
+    }
     @media (max-width: 860px) {
       body { grid-template-columns: 1fr; }
-      aside { position: static; height: auto; border-right: none; border-bottom: 2px solid var(--gold); }
+      aside { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .cal-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
-<body>
+<body data-theme="obsidian">
   <aside>
     <div>
-      <h2 class="brand">AI Creator OS</h2>
-      <p class="brand-sub">CASE #002 · Workspace Demo</p>
+      <h2 class="brand"><span class="dot"></span> AI Creator OS</h2>
+      <p class="brand-sub">CASE #002 · Modern SaaS Demo</p>
     </div>
-    <nav style="display:grid; gap:0.35rem;">
+    <button type="button" class="cmd-trigger" id="open-cmd"><span>Search / Jump…</span><span>Ctrl+K</span></button>
+    <nav style="display:grid; gap:0.28rem;">
       <button type="button" class="nav-btn active" data-tab="overview">Overview <span class="nav-count">KPI</span></button>
       <button type="button" class="nav-btn" data-tab="tools">AI Tools DB <span class="nav-count" id="cnt-tools">0</span></button>
       <button type="button" class="nav-btn" data-tab="earnings">Affiliate Earnings <span class="nav-count" id="cnt-earn">0</span></button>
       <button type="button" class="nav-btn" data-tab="content">Content Planner <span class="nav-count" id="cnt-content">0</span></button>
       <button type="button" class="nav-btn" data-tab="sponsors">Sponsor CRM <span class="nav-count" id="cnt-sponsors">0</span></button>
+      <button type="button" class="nav-btn" data-tab="mediakit">Media Kit <span class="nav-count">PDF</span></button>
     </nav>
+    <div style="display:grid; gap:0.35rem; margin-top:0.4rem;">
+      <span style="font:700 0.65rem ui-monospace, monospace; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Theme</span>
+      <div class="row">
+        <button type="button" class="btn sec small active" data-theme-btn="obsidian">Obsidian</button>
+        <button type="button" class="btn sec small" data-theme-btn="daylight">Daylight</button>
+        <button type="button" class="btn sec small" data-theme-btn="emerald">Emerald</button>
+        <button type="button" class="btn sec small" data-theme-btn="sunset">Sunset</button>
+      </div>
+    </div>
     <div class="side-links">
       <a href="https://github.com/kk146/ai-creator-os" target="_blank" rel="noreferrer noopener">GitHub Repo</a>
       <a href="https://the-developer-hotline.vercel.app/projects/ai-creator-os" target="_blank" rel="noreferrer noopener">3D Case Study</a>
@@ -111,12 +206,17 @@
   <main>
     <div class="topbar">
       <div>
-        <span class="pill">Interactive Client-Side Demo · Sample Data Only</span>
+        <span class="pill">Interactive Client-Side Demo · Editable Sample Data</span>
         <h1 id="page-title">Executive Overview</h1>
       </div>
       <div class="row">
+        <select id="currency-select" aria-label="Display currency">
+          <option value="USD">USD ($)</option>
+          <option value="INR">INR (₹)</option>
+          <option value="EUR">EUR (€)</option>
+        </select>
         <button type="button" class="btn sec small" id="export-json">Export JSON</button>
-        <button type="button" class="btn sec small" id="reset-demo">Reset Sample Data</button>
+        <button type="button" class="btn sec small" id="reset-demo">Reset Data</button>
       </div>
     </div>
 
@@ -125,47 +225,66 @@
     <!-- OVERVIEW -->
     <div class="tab-pane active" id="tab-overview">
       <section class="card">
-        <h2>Affiliate Earnings by Month (Confirmed vs. Pending)</h2>
-        <div class="chart-box" id="earnings-chart"></div>
+        <div class="row" style="justify-content:space-between;">
+          <h2 style="margin:0;">Monthly Revenue Goal</h2>
+          <label style="font-size:0.8rem; color:var(--muted);">Target (USD): <input id="goal-input" type="number" min="100" value="2500" style="width:105px" /></label>
+        </div>
+        <div class="goal-track"><div class="goal-fill" id="goal-fill"></div></div>
+        <p id="goal-text" style="margin:0; font-size:0.84rem; color:var(--muted);"></p>
       </section>
       <section class="card">
-        <h2>Module Architecture Status</h2>
+        <h2>Affiliate Earnings by Month (Confirmed vs. Pending)</h2>
+        <div style="overflow-x:auto" id="earnings-chart"></div>
+      </section>
+      <section class="card">
+        <h2>Architecture &amp; Scope</h2>
         <table>
-          <thead><tr><th>Module</th><th>Domain Engine</th><th>Persistence</th><th>Status</th></tr></thead>
+          <thead><tr><th>Layer</th><th>Implementation</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td><strong>AI Tools Registry</strong></td><td><code>src/store.js</code></td><td>Browser <code>localStorage</code></td><td><span class="tag badge-ok">Interactive Demo</span></td></tr>
-            <tr><td><strong>Affiliate Aggregator</strong></td><td><code>src/store.js</code></td><td>Browser <code>localStorage</code></td><td><span class="tag badge-ok">Interactive Demo</span></td></tr>
-            <tr><td><strong>Content Planner</strong></td><td><code>src/store.js</code></td><td>Browser <code>localStorage</code></td><td><span class="tag badge-ok">Interactive Demo</span></td></tr>
-            <tr><td><strong>Brand Sponsor CRM</strong></td><td><code>src/store.js</code></td><td>Browser <code>localStorage</code></td><td><span class="tag badge-ok">Interactive Demo</span></td></tr>
-            <tr><td><strong>Backend DB / Auth</strong></td><td>Planned API layer</td><td>Postgres (Planned)</td><td><span class="tag badge-warn">Planned</span></td></tr>
+            <tr><td><strong>Domain Engine</strong></td><td><code>src/store.js</code> (unit-tested, zero deps)</td><td><span class="tag badge-ok">Live</span></td></tr>
+            <tr><td><strong>Persistence</strong></td><td>Browser <code>localStorage</code> + JSON/CSV Export</td><td><span class="tag badge-ok">Live (Demo)</span></td></tr>
+            <tr><td><strong>Backend / Auth</strong></td><td>Supabase Auth + Postgres + Webhook Sync</td><td><span class="tag badge-warn">Planned</span></td></tr>
           </tbody>
         </table>
       </section>
     </div>
 
-    <!-- AI TOOLS -->
+    <!-- AI TOOLS + COMPARE + UTM -->
     <div class="tab-pane" id="tab-tools">
       <section class="card">
         <h2>Add AI Tool</h2>
         <div class="row">
           <input id="tool-name" placeholder="Tool name (e.g. Descript)" />
-          <select id="tool-cat">
-            <option>Video</option><option>Writing</option><option>Coding</option>
-            <option>Design</option><option>Audio</option><option>Research</option>
-          </select>
+          <select id="tool-cat"><option>Video</option><option>Writing</option><option>Coding</option><option>Design</option><option>Audio</option><option>Research</option></select>
           <input id="tool-tags" placeholder="Tags (comma-separated)" />
+          <input id="tool-url" placeholder="Affiliate base URL (optional)" style="min-width:190px" />
           <button type="button" class="btn" id="add-tool">Add Tool</button>
         </div>
       </section>
       <section class="card">
         <div class="row" style="justify-content:space-between;">
-          <h2 style="margin:0;">AI Tools Directory</h2>
+          <h2 style="margin:0;">AI Tools Directory <span style="font-size:0.78rem; color:var(--muted); font-weight:400;">(select up to 3 to compare)</span></h2>
           <div class="row">
             <input id="tool-search" type="search" placeholder="Search tools..." />
             <select id="tool-filter"><option value="">All Categories</option><option>Video</option><option>Writing</option><option>Coding</option><option>Design</option><option>Audio</option><option>Research</option></select>
           </div>
         </div>
         <div class="tool-grid" id="tool-grid"></div>
+      </section>
+      <section class="card" id="compare-card" style="display:none;">
+        <h2>Tool Comparison Matrix</h2>
+        <table id="compare-table"></table>
+      </section>
+      <section class="card">
+        <h2>Affiliate Link &amp; UTM Campaign Builder</h2>
+        <div class="row">
+          <input id="utm-url" placeholder="https://example.com/tool" style="min-width:210px" />
+          <input id="utm-source" value="youtube" placeholder="utm_source" style="width:110px" />
+          <input id="utm-medium" value="video_desc" placeholder="utm_medium" style="width:120px" />
+          <input id="utm-camp" value="dec_review" placeholder="utm_campaign" style="width:120px" />
+          <button type="button" class="btn" id="build-utm">Build &amp; Copy</button>
+        </div>
+        <p id="utm-out" style="margin:0.55rem 0 0; font:0.8rem ui-monospace, monospace; color:var(--accent); word-break:break-all;"></p>
       </section>
     </div>
 
@@ -185,13 +304,13 @@
       <section class="card">
         <h2>Earnings Ledger</h2>
         <table>
-          <thead><tr><th>Program</th><th>Month</th><th>Amount (USD)</th><th>Status</th><th>Action</th></tr></thead>
+          <thead><tr><th>Program</th><th>Month</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
           <tbody id="earn-tbody"></tbody>
         </table>
       </section>
     </div>
 
-    <!-- CONTENT -->
+    <!-- CONTENT PLANNER + CALENDAR -->
     <div class="tab-pane" id="tab-content">
       <section class="card">
         <h2>Schedule Content Post</h2>
@@ -200,22 +319,29 @@
           <select id="cnt-channel"><option>YouTube</option><option>LinkedIn</option><option>Instagram</option><option>X</option></select>
           <input id="cnt-date" type="date" value="2026-12-30" />
           <select id="cnt-status"><option>idea</option><option>scripting</option><option>filming</option><option>published</option></select>
-          <button type="button" class="btn" id="add-cnt">Add to Calendar</button>
+          <button type="button" class="btn" id="add-cnt">Add Post</button>
         </div>
       </section>
       <section class="card">
         <div class="row" style="justify-content:space-between;">
           <h2 style="margin:0;">Content Pipeline</h2>
-          <select id="cnt-filter"><option value="">All Channels</option><option>YouTube</option><option>LinkedIn</option><option>Instagram</option><option>X</option></select>
+          <div class="row">
+            <select id="cnt-filter"><option value="">All Channels</option><option>YouTube</option><option>LinkedIn</option><option>Instagram</option><option>X</option></select>
+            <button type="button" class="btn sec small active" id="cnt-view-list">List</button>
+            <button type="button" class="btn sec small" id="cnt-view-cal">Calendar Grid</button>
+          </div>
         </div>
-        <table>
-          <thead><tr><th>Title</th><th>Channel</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
-          <tbody id="cnt-tbody"></tbody>
-        </table>
+        <div id="cnt-list-wrap">
+          <table>
+            <thead><tr><th>Title</th><th>Channel</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="cnt-tbody"></tbody>
+          </table>
+        </div>
+        <div id="cnt-cal-wrap" style="display:none;"></div>
       </section>
     </div>
 
-    <!-- SPONSORS -->
+    <!-- SPONSOR CRM (DRAG & DROP) -->
     <div class="tab-pane" id="tab-sponsors">
       <section class="card">
         <h2>Add Brand Deal</h2>
@@ -227,27 +353,65 @@
         </div>
       </section>
       <section class="card">
-        <h2>Sponsorship Pipeline Board</h2>
+        <h2>Drag-and-Drop Sponsorship Board <span style="font-size:0.78rem; color:var(--muted); font-weight:400;">(drag cards between stages or click Move)</span></h2>
         <div class="kanban" id="kanban"></div>
       </section>
     </div>
 
-    <footer>Built by <strong>Kokila Mishra</strong> · Powered by <code>src/store.js</code> · All numbers above are editable <strong>sample demo data</strong> saved in your browser (no fabricated real-world revenue).</footer>
+    <!-- MEDIA KIT -->
+    <div class="tab-pane" id="tab-mediakit">
+      <section class="card">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <span class="pill">Creator Media Kit · Sample Preview</span>
+            <h2 style="font-size:1.5rem; margin:0.4rem 0 0.2rem;">Kokila Mishra — Tech &amp; AI Creator</h2>
+            <p style="margin:0; color:var(--muted); font-size:0.88rem;">Software Engineering · AI Tools · Developer Productivity · Marketing Tech</p>
+          </div>
+          <button type="button" class="btn no-print" onclick="window.print()">Print / Save PDF</button>
+        </div>
+        <div class="kpis" id="mk-stats" style="margin-top:1rem;"></div>
+        <h2 style="margin-top:1rem;">Sample Deliverables &amp; Partnership Formats</h2>
+        <table>
+          <thead><tr><th>Format</th><th>Channel</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Dedicated Tool Review</td><td>YouTube / LinkedIn</td><td>Demo walkthrough + honest pros/cons</td></tr>
+            <tr><td>Short-Form Reel</td><td>Instagram / Shorts</td><td>30–60s fast-paced feature showcase</td></tr>
+            <tr><td>Technical Breakdown Thread</td><td>LinkedIn / X</td><td>Architecture &amp; real-world workflow</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <footer>Built by <strong>Kokila Mishra</strong> · Powered by <code>src/store.js</code> · All metrics are editable <strong>sample demo data</strong> saved in your browser.</footer>
   </main>
+
+  <!-- COMMAND PALETTE -->
+  <div class="modal-bg" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="modal">
+      <div class="row" style="justify-content:space-between;">
+        <strong>Quick Jump &amp; Search</strong>
+        <button type="button" class="btn sec small" id="close-cmd">Esc</button>
+      </div>
+      <input id="cmd-input" type="search" placeholder="Search tools, sponsors, posts, tabs, or themes..." />
+      <div id="cmd-results" style="display:grid; gap:0.35rem;"></div>
+    </div>
+  </div>
 
   <script type="module">
     import { createCreatorOS } from './src/store.js';
 
-    const STORAGE_KEY = 'ai-creator-os-workspace-v1';
+    const STORAGE_KEY = 'ai-creator-os-v2';
+    const PREF_KEY = 'ai-creator-os-prefs-v1';
     const STAGES = ['lead', 'pitched', 'negotiated', 'signed', 'delivered'];
     const CNT_STATUS = ['idea', 'scripting', 'filming', 'published'];
+    const FX = { USD: { sym: '$', rate: 1 }, INR: { sym: '₹', rate: 84 }, EUR: { sym: '€', rate: 0.92 } };
 
     const DEFAULT_STATE = {
       tools: [
-        { name: 'Sample Video Editor AI', category: 'Video', tags: ['shorts', 'captions'] },
-        { name: 'Sample Prompt Studio', category: 'Writing', tags: ['scripts', 'threads'] },
-        { name: 'Sample Code Copilot', category: 'Coding', tags: ['ide', 'reviews'] },
-        { name: 'Sample ThumbGen', category: 'Design', tags: ['youtube', 'thumbnails'] },
+        { name: 'Sample Video Editor AI', category: 'Video', tags: ['shorts', 'captions'], url: 'https://example.com/video-ai' },
+        { name: 'Sample Prompt Studio', category: 'Writing', tags: ['scripts', 'threads'], url: 'https://example.com/prompt-studio' },
+        { name: 'Sample Code Copilot', category: 'Coding', tags: ['ide', 'reviews'], url: 'https://example.com/copilot' },
+        { name: 'Sample ThumbGen', category: 'Design', tags: ['youtube', 'thumbnails'], url: 'https://example.com/thumbgen' },
       ],
       earnings: [
         { program: 'Demo Video AI', amount: 180, status: 'confirmed', month: '2026-10' },
@@ -257,9 +421,10 @@
         { program: 'Demo Audio Lab', amount: 95, status: 'pending', month: '2026-12' },
       ],
       content: [
-        { title: 'AI Tool Stack Breakdown', channel: 'YouTube', scheduledDate: '2026-12-30', status: 'scripting' },
-        { title: 'How I Track Sponsor Deals', channel: 'LinkedIn', scheduledDate: '2027-01-02', status: 'idea' },
-        { title: '30s Automation Demo Reel', channel: 'Instagram', scheduledDate: '2027-01-05', status: 'filming' },
+        { title: 'AI Tool Stack Breakdown', channel: 'YouTube', scheduledDate: '2026-12-12', status: 'published' },
+        { title: 'How I Track Sponsor Deals', channel: 'LinkedIn', scheduledDate: '2026-12-18', status: 'scripting' },
+        { title: '30s Automation Demo Reel', channel: 'Instagram', scheduledDate: '2026-12-29', status: 'filming' },
+        { title: 'Top 5 Dev Tools Thread', channel: 'X', scheduledDate: '2026-12-30', status: 'idea' },
       ],
       sponsors: [
         { brand: 'Sample Cloud Co.', stage: 'signed', rate: 800 },
@@ -270,32 +435,38 @@
       ],
     };
 
-    let os, rawEarn = [], rawCnt = [], rawSp = [];
+    let prefs = { theme: 'obsidian', currency: 'USD', goal: 2500 };
+    try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREF_KEY) || '{}')); } catch {}
+    function savePrefs() { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch {} }
+    function fmt(usd) {
+      const f = FX[prefs.currency] || FX.USD;
+      return f.sym + Math.round(usd * f.rate).toLocaleString();
+    }
+
+    let os, rawEarn = [], rawCnt = [], rawSp = [], compareIds = new Set(), calMode = false, dragSpId = null;
 
     function loadWorkspace(data) {
-      os = createCreatorOS();
-      rawEarn = []; rawCnt = []; rawSp = [];
+      os = createCreatorOS(); rawEarn = []; rawCnt = []; rawSp = [];
       (data.tools || []).forEach((t) => os.addTool(t));
       (data.earnings || []).forEach((e) => rawEarn.push(os.recordEarning(e)));
       (data.content || []).forEach((c) => rawCnt.push(os.planContent(c)));
       (data.sponsors || []).forEach((s) => rawSp.push(os.addSponsor(s)));
     }
-
     function persist() {
-      const payload = {
-        tools: os.listTools(),
-        earnings: rawEarn,
-        content: rawCnt,
-        sponsors: rawSp,
-      };
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ tools: os.listTools(), earnings: rawEarn, content: rawCnt, sponsors: rawSp })); } catch {}
     }
-
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      loadWorkspace(saved || DEFAULT_STATE);
+      loadWorkspace(JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || DEFAULT_STATE);
     } catch {
       loadWorkspace(DEFAULT_STATE);
+    }
+
+    function applyTheme(t) {
+      prefs.theme = t;
+      document.body.dataset.theme = t;
+      document.querySelectorAll('[data-theme-btn]').forEach((b) => b.classList.toggle('active', b.dataset.themeBtn === t));
+      savePrefs();
+      renderChart();
     }
 
     function renderKPIs() {
@@ -306,12 +477,23 @@
       document.getElementById('cnt-content').textContent = rawCnt.length;
       document.getElementById('cnt-sponsors').textContent = rawSp.length;
       document.getElementById('kpis').innerHTML = [
-        ['Confirmed Earnings', '$' + e.confirmed],
-        ['Pending Earnings', '$' + e.pending],
-        ['Signed Pipeline', '$' + os.pipelineValue()],
+        ['Confirmed Earnings', fmt(e.confirmed)],
+        ['Pending Earnings', fmt(e.pending)],
+        ['Signed Pipeline', fmt(os.pipelineValue())],
         ['AI Tools Tracked', tools.length],
         ['Content Scheduled', rawCnt.length],
-      ].map(([label, val]) => `<div class="kpi"><span>${label}</span><strong>${val}</strong></div>`).join('');
+      ].map(([l, v]) => `<div class="kpi"><span>${l}</span><strong>${v}</strong></div>`).join('');
+
+      const earnedTotal = e.confirmed + os.pipelineValue();
+      const pct = Math.min(100, Math.round((earnedTotal / Math.max(1, prefs.goal)) * 100));
+      document.getElementById('goal-fill').style.width = pct + '%';
+      const gap = Math.max(0, prefs.goal - earnedTotal);
+      document.getElementById('goal-text').textContent = `${fmt(earnedTotal)} / ${fmt(prefs.goal)} (${pct}%) · ${gap > 0 ? fmt(gap) + ' remaining to hit goal' : 'Goal achieved!'}`;
+      document.getElementById('mk-stats').innerHTML = [
+        ['AI Tools Reviewed', tools.length],
+        ['Completed Deals', rawSp.filter((s) => s.stage === 'delivered').length],
+        ['Signed Pipeline', fmt(os.pipelineValue())],
+      ].map(([l, v]) => `<div class="kpi"><span>${l}</span><strong>${v}</strong></div>`).join('');
     }
 
     function renderChart() {
@@ -323,24 +505,24 @@
       });
       const months = Object.keys(byMonth).sort();
       const maxVal = Math.max(100, ...months.map((m) => Math.max(byMonth[m].confirmed, byMonth[m].pending)));
-      const w = Math.max(460, months.length * 140), h = 210, base = 175;
+      const w = Math.max(460, months.length * 145), h = 210, base = 175;
       const bars = months.map((m, i) => {
-        const x = 60 + i * 130;
-        const ch = (byMonth[m].confirmed / maxVal) * 135;
-        const ph = (byMonth[m].pending / maxVal) * 135;
+        const x = 60 + i * 135;
+        const ch = (byMonth[m].confirmed / maxVal) * 130;
+        const ph = (byMonth[m].pending / maxVal) * 130;
         return `
-          <rect x="${x}" y="${base - ch}" width="34" height="${ch}" rx="5" fill="#551f36" />
-          <text x="${x + 17}" y="${base - ch - 5}" text-anchor="middle" font-size="11" fill="#30211e">$${byMonth[m].confirmed}</text>
-          <rect x="${x + 40}" y="${base - ph}" width="34" height="${ph}" rx="5" fill="#d6b77a" />
-          <text x="${x + 57}" y="${base - ph - 5}" text-anchor="middle" font-size="11" fill="#6c534c">$${byMonth[m].pending}</text>
-          <text x="${x + 37}" y="${base + 18}" text-anchor="middle" font-size="11" font-weight="600" fill="#30211e">${m}</text>`;
+          <rect x="${x}" y="${base - ch}" width="34" height="${ch}" rx="5" fill="var(--accent)" />
+          <text x="${x + 17}" y="${base - ch - 5}" text-anchor="middle" font-size="11" fill="var(--text)">${fmt(byMonth[m].confirmed)}</text>
+          <rect x="${x + 40}" y="${base - ph}" width="34" height="${ph}" rx="5" fill="var(--accent-2)" />
+          <text x="${x + 57}" y="${base - ph - 5}" text-anchor="middle" font-size="11" fill="var(--muted)">${fmt(byMonth[m].pending)}</text>
+          <text x="${x + 37}" y="${base + 18}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">${m}</text>`;
       }).join('');
       document.getElementById('earnings-chart').innerHTML = `
         <svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px; height:auto;">
-          <line x1="35" y1="${base}" x2="${w - 15}" y2="${base}" stroke="#c58f9b" />
+          <line x1="30" y1="${base}" x2="${w - 15}" y2="${base}" stroke="var(--border)" />
           ${bars}
-          <rect x="40" y="10" width="12" height="12" rx="3" fill="#551f36" /><text x="58" y="20" font-size="11" fill="#30211e">Confirmed</text>
-          <rect x="135" y="10" width="12" height="12" rx="3" fill="#d6b77a" /><text x="153" y="20" font-size="11" fill="#30211e">Pending</text>
+          <rect x="35" y="10" width="12" height="12" rx="3" fill="var(--accent)" /><text x="53" y="20" font-size="11" fill="var(--text)">Confirmed</text>
+          <rect x="130" y="10" width="12" height="12" rx="3" fill="var(--accent-2)" /><text x="148" y="20" font-size="11" fill="var(--muted)">Pending</text>
         </svg>`;
     }
 
@@ -351,11 +533,39 @@
       document.getElementById('tool-grid').innerHTML = list.length
         ? list.map((t) => `
           <div class="tool-card">
-            <strong style="color:var(--burgundy)">${t.name}</strong>
-            <span style="font-size:0.78rem; color:var(--muted)">Category: ${t.category}</span>
+            <div class="row" style="justify-content:space-between;">
+              <strong>${t.name}</strong>
+              <label style="font-size:0.72rem; color:var(--muted); cursor:pointer;">
+                <input type="checkbox" data-cmp="${t.id}" ${compareIds.has(t.id) ? 'checked' : ''} /> Compare
+              </label>
+            </div>
+            <span style="font-size:0.78rem; color:var(--muted)">${t.category}</span>
             <div>${(t.tags || []).map((g) => `<span class="tag">${g}</span>`).join('')}</div>
           </div>`).join('')
         : '<p style="color:var(--muted); margin:0;">No matching tools found.</p>';
+
+      document.querySelectorAll('[data-cmp]').forEach((cb) => {
+        cb.onchange = () => {
+          if (cb.checked) { if (compareIds.size >= 3) { cb.checked = false; return; } compareIds.add(cb.dataset.cmp); }
+          else compareIds.delete(cb.dataset.cmp);
+          renderCompare();
+        };
+      });
+      renderCompare();
+    }
+
+    function renderCompare() {
+      const card = document.getElementById('compare-card');
+      const sel = os.listTools().filter((t) => compareIds.has(t.id));
+      if (!sel.length) { card.style.display = 'none'; return; }
+      card.style.display = 'block';
+      document.getElementById('compare-table').innerHTML = `
+        <thead><tr><th>Attribute</th>${sel.map((t) => `<th>${t.name}</th>`).join('')}</tr></thead>
+        <tbody>
+          <tr><td>Category</td>${sel.map((t) => `<td>${t.category}</td>`).join('')}</tr>
+          <tr><td>Tags</td>${sel.map((t) => `<td>${t.tags.join(', ') || '—'}</td>`).join('')}</tr>
+          <tr><td>URL</td>${sel.map((t) => `<td>${t.url || '—'}</td>`).join('')}</tr>
+        </tbody>`;
     }
 
     function renderEarnings() {
@@ -363,7 +573,7 @@
         <tr>
           <td><strong>${e.program}</strong></td>
           <td>${e.month}</td>
-          <td>$${e.amount}</td>
+          <td>${fmt(e.amount)}</td>
           <td><span class="tag ${e.status === 'confirmed' ? 'badge-ok' : 'badge-warn'}">${e.status}</span></td>
           <td><button type="button" class="btn sec small" data-toggle-earn="${i}">${e.status === 'pending' ? 'Mark Confirmed' : 'Set Pending'}</button></td>
         </tr>`).join('');
@@ -380,6 +590,8 @@
     function renderContent() {
       const ch = document.getElementById('cnt-filter').value || undefined;
       const list = rawCnt.filter((c) => !ch || c.channel === ch);
+      document.getElementById('cnt-list-wrap').style.display = calMode ? 'none' : 'block';
+      document.getElementById('cnt-cal-wrap').style.display = calMode ? 'block' : 'none';
       document.getElementById('cnt-tbody').innerHTML = list.map((c) => `
         <tr>
           <td><strong>${c.title}</strong></td>
@@ -395,29 +607,48 @@
           persist(); renderAll();
         };
       });
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      let cells = days.map((d) => `<div class="cal-head">${d}</div>`).join('');
+      for (let day = 1; day <= 31; day++) {
+        const iso = `2026-12-${String(day).padStart(2, '0')}`;
+        const hits = list.filter((c) => c.scheduledDate === iso);
+        cells += `<div class="cal-day"><strong>${day}</strong>${hits.map((h) => `<div class="cal-chip" title="${h.channel}: ${h.title}">${h.title}</div>`).join('')}</div>`;
+      }
+      document.getElementById('cnt-cal-wrap').innerHTML = `<div class="cal-grid">${cells}</div>`;
     }
 
     function renderSponsors() {
       document.getElementById('kanban').innerHTML = STAGES.map((stage) => {
         const deals = rawSp.filter((s) => s.stage === stage);
         const total = deals.reduce((sum, d) => sum + d.rate, 0);
-        return `<div class="col">
-          <div class="col-head"><span>${stage}</span><span>$${total}</span></div>
+        return `<div class="col" data-drop-stage="${stage}">
+          <div class="col-head"><span>${stage}</span><span>${fmt(total)}</span></div>
           ${deals.map((d) => {
             const nextIdx = STAGES.indexOf(d.stage) + 1;
-            return `<div class="deal">
+            return `<div class="deal" draggable="true" data-drag-sp="${d.id}">
               <strong>${d.brand}</strong>
-              <span style="color:var(--muted)">$${d.rate}</span>
-              ${nextIdx < STAGES.length ? `<button type="button" class="btn sec small" data-adv-sp="${d.id}" data-next="${STAGES[nextIdx]}">Move to ${STAGES[nextIdx]} →</button>` : '<span class="tag badge-ok">Completed</span>'}
+              <span style="color:var(--muted)">${fmt(d.rate)}</span>
+              ${nextIdx < STAGES.length ? `<button type="button" class="btn sec small" data-adv-sp="${d.id}" data-next="${STAGES[nextIdx]}">Move → ${STAGES[nextIdx]}</button>` : '<span class="tag badge-ok">Delivered</span>'}
             </div>`;
           }).join('')}
         </div>`;
       }).join('');
-      document.querySelectorAll('[data-adv-sp]').forEach((b) => {
-        b.onclick = () => {
-          os.updateSponsorStage(b.dataset.advSp, b.dataset.next);
-          persist(); renderAll();
+
+      document.querySelectorAll('[data-drag-sp]').forEach((el) => {
+        el.ondragstart = () => { dragSpId = el.dataset.dragSp; };
+      });
+      document.querySelectorAll('[data-drop-stage]').forEach((col) => {
+        col.ondragover = (e) => { e.preventDefault(); col.classList.add('drag-over'); };
+        col.ondragleave = () => col.classList.remove('drag-over');
+        col.ondrop = () => {
+          col.classList.remove('drag-over');
+          if (!dragSpId) return;
+          os.updateSponsorStage(dragSpId, col.dataset.dropStage);
+          dragSpId = null; persist(); renderAll();
         };
+      });
+      document.querySelectorAll('[data-adv-sp]').forEach((b) => {
+        b.onclick = () => { os.updateSponsorStage(b.dataset.advSp, b.dataset.next); persist(); renderAll(); };
       });
     }
 
@@ -425,33 +656,62 @@
       renderKPIs(); renderChart(); renderTools(); renderEarnings(); renderContent(); renderSponsors();
     }
 
-    // Tabs
+    // Navigation & Tabs
     const titles = {
       overview: 'Executive Overview',
       tools: 'AI Tools Database',
       earnings: 'Affiliate Earnings Tracker',
       content: 'Content Planner',
       sponsors: 'Brand Sponsorship CRM',
+      mediakit: 'Creator Media Kit',
     };
-    document.querySelectorAll('[data-tab]').forEach((btn) => {
-      btn.onclick = () => {
-        const t = btn.dataset.tab;
-        document.querySelectorAll('[data-tab]').forEach((x) => x.classList.toggle('active', x === btn));
-        document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + t));
-        document.getElementById('page-title').textContent = titles[t];
-      };
-    });
+    function switchTab(t) {
+      document.querySelectorAll('[data-tab]').forEach((x) => x.classList.toggle('active', x.dataset.tab === t));
+      document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + t));
+      document.getElementById('page-title').textContent = titles[t];
+    }
+    document.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => switchTab(b.dataset.tab); });
+    document.querySelectorAll('[data-theme-btn]').forEach((b) => { b.onclick = () => applyTheme(b.dataset.themeBtn); });
 
-    // Actions
+    document.getElementById('currency-select').value = prefs.currency;
+    document.getElementById('currency-select').onchange = (e) => { prefs.currency = e.target.value; savePrefs(); renderAll(); };
+    document.getElementById('goal-input').value = prefs.goal;
+    document.getElementById('goal-input').oninput = (e) => { prefs.goal = Math.max(100, Number(e.target.value || 2500)); savePrefs(); renderKPIs(); };
+
+    document.getElementById('cnt-view-list').onclick = () => {
+      calMode = false;
+      document.getElementById('cnt-view-list').classList.add('active');
+      document.getElementById('cnt-view-cal').classList.remove('active');
+      renderContent();
+    };
+    document.getElementById('cnt-view-cal').onclick = () => {
+      calMode = true;
+      document.getElementById('cnt-view-cal').classList.add('active');
+      document.getElementById('cnt-view-list').classList.remove('active');
+      renderContent();
+    };
+
     document.getElementById('add-tool').onclick = () => {
       const name = document.getElementById('tool-name').value.trim();
       if (!name) return;
-      const tags = document.getElementById('tool-tags').value.split(',').map((s) => s.trim()).filter(Boolean);
-      os.addTool({ name, category: document.getElementById('tool-cat').value, tags });
+      os.addTool({
+        name, category: document.getElementById('tool-cat').value,
+        tags: document.getElementById('tool-tags').value.split(',').map((s) => s.trim()).filter(Boolean),
+        url: document.getElementById('tool-url').value.trim(),
+      });
       document.getElementById('tool-name').value = '';
       document.getElementById('tool-tags').value = '';
+      document.getElementById('tool-url').value = '';
       persist(); renderAll();
     };
+    document.getElementById('build-utm').onclick = async () => {
+      const base = document.getElementById('utm-url').value.trim() || 'https://example.com/tool';
+      const sep = base.includes('?') ? '&' : '?';
+      const url = `${base}${sep}utm_source=${encodeURIComponent(document.getElementById('utm-source').value)}&utm_medium=${encodeURIComponent(document.getElementById('utm-medium').value)}&utm_campaign=${encodeURIComponent(document.getElementById('utm-camp').value)}`;
+      document.getElementById('utm-out').textContent = url;
+      try { await navigator.clipboard.writeText(url); document.getElementById('utm-out').textContent = url + '  (copied!)'; } catch {}
+    };
+
     document.getElementById('tool-search').oninput = renderTools;
     document.getElementById('tool-filter').onchange = renderTools;
     document.getElementById('cnt-filter').onchange = renderContent;
@@ -459,59 +719,65 @@
     document.getElementById('add-earn').onclick = () => {
       const program = document.getElementById('earn-prog').value.trim() || 'Sample Partner';
       const amount = Math.max(0, Number(document.getElementById('earn-amt').value || 0));
-      const month = document.getElementById('earn-month').value || '2026-12';
-      const status = document.getElementById('earn-status').value;
-      rawEarn.push(os.recordEarning({ program, amount, status, month }));
+      rawEarn.push(os.recordEarning({ program, amount, status: document.getElementById('earn-status').value, month: document.getElementById('earn-month').value || '2026-12' }));
       document.getElementById('earn-prog').value = '';
       persist(); renderAll();
     };
-
     document.getElementById('add-cnt').onclick = () => {
       const title = document.getElementById('cnt-title').value.trim();
       if (!title) return;
-      rawCnt.push(os.planContent({
-        title,
-        channel: document.getElementById('cnt-channel').value,
-        scheduledDate: document.getElementById('cnt-date').value || '2026-12-30',
-        status: document.getElementById('cnt-status').value,
-      }));
+      rawCnt.push(os.planContent({ title, channel: document.getElementById('cnt-channel').value, scheduledDate: document.getElementById('cnt-date').value || '2026-12-30', status: document.getElementById('cnt-status').value }));
       document.getElementById('cnt-title').value = '';
       persist(); renderAll();
     };
-
     document.getElementById('add-sp').onclick = () => {
       const brand = document.getElementById('sp-brand').value.trim();
       if (!brand) return;
-      rawSp.push(os.addSponsor({
-        brand,
-        rate: Math.max(0, Number(document.getElementById('sp-rate').value || 0)),
-        stage: document.getElementById('sp-stage').value,
-      }));
+      rawSp.push(os.addSponsor({ brand, rate: Math.max(0, Number(document.getElementById('sp-rate').value || 0)), stage: document.getElementById('sp-stage').value }));
       document.getElementById('sp-brand').value = '';
       persist(); renderAll();
     };
-
     document.getElementById('export-csv').onclick = () => {
-      const rows = ['Program,Month,Amount,Status', ...rawEarn.map((e) => `"${e.program}",${e.month},${e.amount},${e.status}`)];
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' }));
-      a.download = 'affiliate-earnings.csv';
-      a.click();
+      const rows = ['Program,Month,AmountUSD,Status', ...rawEarn.map((e) => `"${e.program}",${e.month},${e.amount},${e.status}`)];
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' })); a.download = 'affiliate-earnings.csv'; a.click();
     };
-
     document.getElementById('export-json').onclick = () => {
-      const data = { tools: os.listTools(), earnings: rawEarn, content: rawCnt, sponsors: rawSp };
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-      a.download = 'ai-creator-os-workspace.json';
-      a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ tools: os.listTools(), earnings: rawEarn, content: rawCnt, sponsors: rawSp }, null, 2)], { type: 'application/json' })); a.download = 'ai-creator-os-workspace.json'; a.click();
     };
+    document.getElementById('reset-demo').onclick = () => { loadWorkspace(DEFAULT_STATE); persist(); renderAll(); };
 
-    document.getElementById('reset-demo').onclick = () => {
-      loadWorkspace(DEFAULT_STATE);
-      persist(); renderAll();
-    };
+    // Command Palette (Ctrl/Cmd + K)
+    const cmdModal = document.getElementById('cmd-modal');
+    const cmdInput = document.getElementById('cmd-input');
+    function openCmd() { cmdModal.classList.add('open'); cmdInput.value = ''; renderCmd(); cmdInput.focus(); }
+    function closeCmd() { cmdModal.classList.remove('open'); }
+    function renderCmd() {
+      const q = cmdInput.value.trim().toLowerCase();
+      const items = [
+        ...Object.entries(titles).map(([id, label]) => ({ label: `Open ${label}`, type: 'Tab', act: () => switchTab(id) })),
+        ...['obsidian', 'daylight', 'emerald', 'sunset'].map((th) => ({ label: `Switch theme: ${th}`, type: 'Theme', act: () => applyTheme(th) })),
+        ...os.listTools().map((t) => ({ label: t.name, type: 'AI Tool', act: () => switchTab('tools') })),
+        ...rawSp.map((s) => ({ label: `${s.brand} (${s.stage})`, type: 'Sponsor', act: () => switchTab('sponsors') })),
+        ...rawCnt.map((c) => ({ label: `${c.title} (${c.channel})`, type: 'Post', act: () => switchTab('content') })),
+      ].filter((x) => !q || x.label.toLowerCase().includes(q) || x.type.toLowerCase().includes(q));
+      const box = document.getElementById('cmd-results'); box.innerHTML = '';
+      items.slice(0, 10).forEach((it) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'cmd-item';
+        b.innerHTML = `<span>${it.label}</span><span class="tag">${it.type}</span>`;
+        b.onclick = () => { it.act(); closeCmd(); };
+        box.appendChild(b);
+      });
+    }
+    document.getElementById('open-cmd').onclick = openCmd;
+    document.getElementById('close-cmd').onclick = closeCmd;
+    cmdInput.oninput = renderCmd;
+    cmdModal.onclick = (e) => { if (e.target === cmdModal) closeCmd(); };
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+      if (e.key === 'Escape') closeCmd();
+    });
 
+    applyTheme(prefs.theme);
     renderAll();
   </script>
 </body>
