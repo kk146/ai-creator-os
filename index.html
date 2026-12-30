@@ -436,13 +436,15 @@
         <h1 id="page-title">Executive Overview</h1>
       </div>
       <div class="row">
+        <span class="pill" id="sample-pill" style="display:none;">Example Data</span>
         <select id="currency-select" aria-label="Display currency">
           <option value="USD">USD ($)</option>
           <option value="INR">INR (₹)</option>
           <option value="EUR">EUR (€)</option>
         </select>
         <button type="button" class="btn sec small" id="export-json">Export JSON</button>
-        <button type="button" class="btn sec small" id="reset-demo">Reset Data</button>
+        <button type="button" class="btn sec small" id="load-sample">Load Sample</button>
+        <button type="button" class="btn danger small" id="clear-all">Clear All</button>
       </div>
     </header>
 
@@ -709,10 +711,25 @@
     function persist() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ tools: rawTools, earnings: rawEarn, content: rawCnt, sponsors: rawSp })); } catch {}
     }
+    let isSample = true;
+    const SAMPLE_KEY = 'ai-creator-os-sample-v3';
     try {
-      loadWorkspace(JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || DEFAULT_STATE);
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved) {
+        loadWorkspace(saved);
+        isSample = localStorage.getItem(SAMPLE_KEY) === 'true';
+      } else {
+        loadWorkspace(DEFAULT_STATE);
+        isSample = true;
+      }
     } catch {
       loadWorkspace(DEFAULT_STATE);
+      isSample = true;
+    }
+    function syncSampleBadge() {
+      const pill = document.getElementById('sample-pill');
+      if (pill) pill.style.display = isSample && (rawTools.length || rawEarn.length || rawCnt.length || rawSp.length) ? 'inline-flex' : 'none';
+      try { localStorage.setItem(SAMPLE_KEY, String(isSample)); } catch {}
     }
 
     function renderKPIs() {
@@ -941,7 +958,7 @@
       const ovS = document.getElementById('ov-sponsors');
       if (ovS) ovS.innerHTML = rawSp.slice(0, 4).map((s) => `<tr><td><strong>${s.brand}</strong></td><td><span class="tag">${s.stage}</span></td><td><strong>${fmt(s.rate)}</strong></td></tr>`).join('') || '<tr><td colspan="3" style="color:var(--subtle);">No active deals.</td></tr>';
     }
-    function renderAll() { renderKPIs(); renderChart(); renderOverviewWidgets(); renderTools(); renderEarnings(); renderContent(); renderSponsors(); }
+    function renderAll() { syncSampleBadge(); renderKPIs(); renderChart(); renderOverviewWidgets(); renderTools(); renderEarnings(); renderContent(); renderSponsors(); }
 
     const titles = {
       overview: ['Overview', 'Executive Overview'],
@@ -1014,7 +1031,26 @@
     document.getElementById('export-json').onclick = () => {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ tools: rawTools, earnings: rawEarn, content: rawCnt, sponsors: rawSp }, null, 2)], { type: 'application/json' })); a.download = 'ai-creator-os-workspace.json'; a.click(); toast('JSON exported');
     };
-    document.getElementById('reset-demo').onclick = () => { compareIds.clear(); loadWorkspace(DEFAULT_STATE); persist(); renderAll(); toast('Sample data restored'); };
+    document.getElementById('load-sample').onclick = () => {
+      compareIds.clear();
+      isSample = true;
+      loadWorkspace(DEFAULT_STATE);
+      persist();
+      renderAll();
+      toast('Example data loaded');
+    };
+    document.getElementById('clear-all').onclick = () => {
+      if (!rawTools.length && !rawEarn.length && !rawCnt.length && !rawSp.length) {
+        toast('Workspace is already empty');
+        return;
+      }
+      compareIds.clear();
+      isSample = false;
+      loadWorkspace({ tools: [], earnings: [], content: [], sponsors: [] });
+      persist();
+      renderAll();
+      toast('All data cleared to 0');
+    };
 
     const cmdModal = document.getElementById('cmd-modal');
     const cmdInput = document.getElementById('cmd-input');
